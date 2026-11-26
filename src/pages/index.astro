@@ -100,15 +100,19 @@ const selectedWork = [
     </div>
   </section>
 
-  <section class="about-strip section-tight">
+  <a class="about-strip section-tight about-link" href="/about" aria-label="Read more about AviT Solutions">
     <div class="editorial-shell about-grid">
       <div>
         <div class="section-rule-title">About</div>
-        <h2>Australian experience<span class="red-dot">.</span><br />Based in India<span class="red-dot">.</span></h2>
+        <h2>Australian expertise<span class="red-dot">.</span><br />Expanding in India<span class="red-dot">.</span></h2>
       </div>
-      <p>Built on 15+ years of professional experience across education, government, corporate environments, audiovisual systems, networks and user-focused technology.</p>
+      <div class="about-copy">
+        <p>AviT Solutions brings close to 20 years of hands-on experience across audiovisual systems, IT infrastructure and custom software solutions. Our background spans installation, system engineering, programming, commissioning, networking and technical support, with professional experience across Crestron, AMX and Extron environments.</p>
+        <p>What sets AviT Solutions apart is the way AV, IT and software are delivered together. From meeting rooms and integrated AV environments to networks, dashboards, web applications and custom business systems, we design technology to work as one connected solution.</p>
+        <span class="about-cta">Read more about AviT Solutions <span aria-hidden="true">→</span></span>
+      </div>
     </div>
-  </section>
+  </a>
 </Layout>
 
 <style>
@@ -242,22 +246,72 @@ const selectedWork = [
   .service-row:hover .service-arrow { transform: translateX(4px); }
   .service-row:hover h3 { color: var(--red); }
 
-  .about-strip { padding-top: 0.3rem; padding-bottom: 2.8rem; }
+  .about-strip {
+    display: block;
+    padding-top: 1rem;
+    padding-bottom: 4.6rem;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--paper);
+    transition: background-color 180ms ease;
+  }
   .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
-    gap: 4rem;
-    align-items: end;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
   }
-  .about-grid .section-rule-title { margin-bottom: 1rem; }
+  .about-grid .section-rule-title { margin-bottom: 1.35rem; }
   .about-grid h2 {
     font-family: 'Inter Tight', 'Inter', Arial, sans-serif;
-    font-size: clamp(2rem, 3.1vw, 3.55rem);
+    font-size: clamp(2.3rem, 3.4vw, 3.8rem);
     line-height: 0.98;
     letter-spacing: -0.055em;
     font-weight: 500;
+    max-width: 12ch;
   }
-  .about-grid > p { color: var(--muted); font-size: 0.84rem; line-height: 1.45; max-width: 26rem; }
+  .about-copy {
+    max-width: 44rem;
+    padding-top: 2.2rem;
+  }
+  .about-copy p {
+    color: var(--muted);
+    font-size: clamp(0.92rem, 1vw, 1.05rem);
+    line-height: 1.62;
+  }
+  .about-copy p + p { margin-top: 1rem; }
+  .about-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 0.2rem;
+  }
+  .about-cta span {
+    display: inline-block;
+    transition: transform 180ms ease;
+  }
+  .about-link:hover,
+  .about-link:focus-visible {
+    background: var(--paper-2);
+    color: var(--ink);
+  }
+  .about-link:hover .about-grid h2,
+  .about-link:focus-visible .about-grid h2 {
+    color: var(--red);
+  }
+  .about-link:hover .about-cta span,
+  .about-link:focus-visible .about-cta span {
+    transform: translateX(5px);
+  }
+  .about-link:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: -2px;
+  }
 
   @media (max-width: 760px) {
     .editorial-hero { min-height: 0; padding: 1.8rem 0 2.8rem; }
@@ -276,9 +330,12 @@ const selectedWork = [
     .service-row { grid-template-columns: 28px 1fr 20px; min-height: 56px; }
     .service-row p { display: none; }
     .service-row h3 { font-size: 1.02rem; }
-    .about-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .about-grid h2 { font-size: 2rem; max-width: 13ch; }
-    .about-grid > p { font-size: 0.78rem; max-width: 22rem; }
+    .about-strip { padding-top: 0.8rem; padding-bottom: 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 0.9rem; }
+    .about-grid h2 { font-size: 2.2rem; max-width: 12ch; }
+    .about-copy { padding-top: 0; max-width: none; }
+    .about-copy p { font-size: 0.9rem; line-height: 1.55; }
+    .about-cta { margin-top: 1rem; font-size: 0.82rem; }
   }
   /* Approved editorial hero enhancement: terminal + 25%-smaller orbital globe. */
   @media (min-width: 761px) {
